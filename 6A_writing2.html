@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="zh-HK"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>故事改寫(簡單版):武松打虎</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:"Microsoft JhengHei","PingFang HK","Noto Sans CJK TC",sans-serif;font-size:24px;line-height:1.7;background:#fff7ed;margin:0;color:#1f2937;padding-bottom:130px}
+header{background:#f97316;color:#fff;padding:12px;text-align:center}header h1{margin:0;font-size:28px}header small{display:block;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:10px}
+.steps{display:flex;gap:6px;margin:8px 0}.st{flex:1;text-align:center;border-radius:14px;background:#e5e7eb;padding:6px 2px;font-size:17px;color:#6b7280}.st b{display:block;font-size:26px}.st.on{background:#f97316;color:#fff}.st.done{background:#bbf7d0;color:#166534}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0002}
+h2{margin:0 0 8px;font-size:30px;color:#c2410c}
+.tip{background:#fef9c3;border-left:8px solid #eab308;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:21px}
+.sc{display:flex;align-items:center;gap:14px;border:5px solid #e5e7eb;border-radius:18px;padding:12px;margin:10px 0;cursor:pointer;background:#fff}.sc.sel{border-color:#f97316;background:#fff7ed}.sc .ic{font-size:50px}.sc b{font-size:26px;display:block}.sc span{font-size:20px;color:#4b5563}
+.box{border:5px solid #fed7aa;border-radius:18px;padding:12px;margin:14px 0}
+.gt{display:inline-block;background:#f97316;color:#fff;border-radius:10px;padding:2px 16px;font-size:30px;margin-right:8px}
+.o{display:block;width:100%;text-align:left;background:#fff;border:4px solid #fbbf24;border-radius:16px;padding:12px 16px;margin:8px 0;font-size:23px;line-height:1.6;font-family:inherit;cursor:pointer;color:#1f2937}
+.o small{display:block;font-size:16px;color:#6b7280}.o.sel{background:#bbf7d0;border-color:#16a34a}
+textarea{width:100%;min-height:110px;font-size:23px;line-height:1.8;border:4px solid #fdba74;border-radius:14px;padding:10px;font-family:inherit}
+button{font-family:inherit;font-size:24px;border:0;border-radius:16px;padding:14px 26px;background:#f97316;color:#fff;margin:4px;cursor:pointer}button.g{background:#9ca3af}button.s{font-size:18px;padding:6px 14px;background:#0ea5e9}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:4px solid #f97316;padding:8px;text-align:center}
+.meter{height:22px;background:#e5e7eb;border-radius:12px;overflow:hidden;margin:6px 0}.meter div{height:100%;background:#22c55e;transition:.3s}
+.chk{background:#f8fafc;border:3px solid #cbd5e1;border-radius:14px;padding:10px 14px;margin:10px 0;font-size:21px;line-height:2}
+.cnt{text-align:right;color:#6b7280;font-size:18px}
+@media print{header,.steps,.nav,button,.noprint{display:none!important}}
+</style></head><body>
+<header><h1>⚔️ 故事改寫:《武松打虎》</h1><small>簡單版:一格揀一句,就可以完成(全文約 350 字)</small></header>
+<div class="wrap"><div id="top"></div><div id="app"></div></div>
+<div class="nav"><button class="g" id="pv" onclick="go(-1)">⬅ 上一步</button><button id="nx" onclick="go(1)">下一步 ➡</button></div>
+<script>
+const SCEN=[{"icon": "🏔️", "name": "原著版(古代)", "desc": "武松在景陽岡遇上老虎", "v": {"h": "武松", "hh": "他", "p": "景陽岡", "t": "哨棒", "f": "老虎", "s": "傍晚", "adv": "店家", "intro": "{s},{h}提着{t},一個人走到{p}腳下。", "end": "{f}被打倒了,再也不會傷害路人,村民知道後,都稱讚{h}是真正的英雄。"}}, {"icon": "🕊️", "name": "結局版(古代)", "desc": "武松沒有打死老虎,只是把牠趕走,保護路人", "v": {"h": "武松", "hh": "他", "p": "景陽岡", "t": "哨棒", "f": "老虎", "s": "傍晚", "adv": "店家", "intro": "{s},{h}提着{t},一個人走到{p}腳下。", "end": "{f}受了傷,逃回山林,{h}守在路口,直到所有路人都平安離開。"}}, {"icon": "🌳", "name": "穿越:郊野公園", "desc": "武松穿越到現代香港,在郊野公園遇上野豬", "v": {"h": "武松", "hh": "他", "p": "郊野公園", "t": "行山杖", "f": "野豬", "s": "黃昏", "adv": "護林員", "intro": "武松一覺醒來,穿越到了現代的香港。{s},他拿着{t},走進{p}。", "end": "{f}被嚇跑了,{h}保護了其他行山的人,{adv}連忙趕來,稱讚{hh}勇敢。"}}, {"icon": "🎒", "name": "穿越:放學路上", "desc": "武松變成小學生阿武,放學路上遇上惡犬", "v": {"h": "阿武", "hh": "他", "p": "後山小路", "t": "雨傘", "f": "惡犬", "s": "放學後", "adv": "保安叔叔", "intro": "武松穿越成了小學生阿武。{s},他撐着{t},走在{p}上。", "end": "{f}被趕跑了,{h}提醒其他同學不要走這條路,{adv}知道後,稱讚{hh}又勇敢又細心。"}}, {"icon": "🐯", "name": "穿越:動物園", "desc": "武松來到現代動物園,老虎走了出來", "v": {"h": "武松", "hh": "他", "p": "動物園", "t": "長竹竿", "f": "老虎", "s": "星期六下午", "adv": "管理員", "intro": "武松穿越到了現代的動物園。{s},他拿着{t},和遊客一起走進{p}。", "end": "{adv}趕來,把{f}帶回籠裏,{h}保護了遊客,大家都為{hh}鼓掌。"}}];const PARTS=[{"k": "shi", "l": "時", "e": "時間・地點・人物", "o": [["{intro}", "最適合你的故事"], ["那天{s},{h}拿着{t},獨自走到{p}附近。", ""], ["{s},{h}慢慢走在{p}上,看着四周。", ""]]}, {"k": "jing", "l": "景", "e": "環境", "o": [["{p}很安靜,風呼呼地吹,樹葉沙沙作響。", "聽到風聲"], ["天色漸漸暗下來,四周黑沉沉的,樹影好像一個個怪物。", "看到天色"], ["太陽快要下山了,天邊紅紅的,一陣冷風吹來。", "看到天邊"]]}, {"k": "xin", "l": "心", "e": "心情", "o": [["{h}心裏有點害怕,手心冒汗,但{hh}不想讓別人看不起自己。", "害怕"], ["{h}心想:「附近還有很多人,我不能退,我要保護他們!」", "想保護別人"], ["{h}很緊張,心跳得好像一面小鼓,咚咚咚地響個不停。", "緊張"]]}, {"k": "kai", "l": "開", "e": "事情開始:對話(整段放進文章)", "o": [["{adv}着急地說:「前面很危險,有{f}出沒,你千萬不要再往前走!」{h}笑着回答:「我不怕,我要親眼去看看!」{adv}嘆了口氣說:「你真固執,那你千萬要小心啊!」", "勸告・固執"], ["{adv}大聲提醒說:「小心!最近有人在{p}看見{f},非常危險!」{h}心裏有點害怕,卻說:「謝謝你的提醒,可是我一定要過去。」", "提醒・堅持"], ["{h}慢慢蹲下來,發現地上有很大的腳印。{adv}連忙跑過來說:「那是{f}留下的,快點離開!」{h}搖搖頭說:「不行,我要保護這裏的人,我不能走。」", "發現線索・想保護別人"]]}, {"k": "tu", "l": "突", "e": "突然發生(動作!)", "o": []}, {"k": "guo", "l": "果", "e": "結果", "o": [["{end}", "最適合你的故事"], ["最後,{f}跑走了,四周恢復了平靜,好像什麼也沒發生過。", "安靜收場"], ["{h}鬆了一口氣,坐在地上休息,臉上流着汗,卻露出了笑容。", "鬆一口氣"]]}, {"k": "ming", "l": "明", "e": "我明白到……", "o": [["經過這件事,{h}明白到,做人要勇敢,即使心裏害怕,也要面對困難。", "勇敢"], ["經過這件事,{h}明白到,別人的勸告是出於關心,以後要多聽別人的話。", "聽勸告"], ["經過這件事,{h}明白到,保護別人比保護自己更重要,有能力就要站出來幫忙。", "保護其他人"]]}, {"k": "jue", "l": "決", "e": "我決定……", "o": [["{h}決定從今以後,遇到困難不輕易放棄,要勇敢地面對。", "勇敢"], ["{h}決定從今以後,要多聽別人的意見,做事先想一想,才去行動。", "聽勸告"], ["{h}決定從今以後,遇到有人有危險,要勇敢地站出來保護他們。", "保護其他人"]]}, {"k": "wang", "l": "忘", "e": "我永不會忘記……", "o": [["{h}永不會忘記這驚險又難忘的一天,它讓{hh}成長了不少。", ""], ["這件事{h}永不會忘記,它會永遠留在{hh}的心裏。", ""], ["{h}永不會忘記{p}上發生的一切,這是最難忘的經歷。", ""]]}];const CHAIN=[{"n": "① {f}出擊", "o": ["{f}突然大叫一聲,猛地跳出來,張開嘴巴向{h}撲過來!", "{f}突然從樹後跳出來,飛快地向{h}衝過去!", "只聽「呼」的一聲,{f}躍到半空,向{h}頭頂壓下來!"]}, {"n": "② {h}閃開", "o": ["{h}向左一閃,腳下一滑,險險躲到{f}背後,逃過一劫。", "{h}身子一側,彎下腰,滾到旁邊,剛好避開{f}的撲擊。", "{h}雙腳一點,向後跳開兩步,冷汗流了下來。"]}, {"n": "③ {h}反擊", "o": ["{h}雙手舉起{t},用力向前一揮,「啪」的一聲響,把{f}嚇得向後退。", "{h}左腳一蹬,向前衝過去,右手一推,把{f}推得退了幾步。", "{h}握緊{t},側身一轉,用力一揮,{f}嚇得嗷嗷大叫。"]}, {"n": "④ 結束", "o": ["{f}大叫一聲,害怕得向後退,不敢再向前走半步。", "{f}轉身就跑,很快消失在遠處,四周又恢復了安靜。"]}];
+const KEY='wusong_easy_v3',GOAL=350;
+const KEYS=['shi','jing','xin','kai','tu','guo','ming','jue','wang'];
+const STEPS=['揀故事','時景心','開突果','明決忘','完成'];
+const GRP={1:['shi','jing','xin'],2:['kai','tu','guo'],3:['ming','jue','wang']};
+const TIPS={1:'每一格揀一句。先看看「時」:什麼時候?誰?在哪裏?',2:'「開」揀一段完整對話(整段都會放進文章)。「突」最精彩!按 ①②③④ 順序,每一步揀一句。',3:'最後一段:我明白到、我決定、我永不會忘記。立意是「保護其他人」的句子,最配合這個故事。'};
+function emp(){const o={};KEYS.forEach(k=>o[k]='');return o}
+let cur=0;let T={scen:null,sel:{},chain:[null,null,null,null],f:emp()};
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+try{const s=JSON.parse(lsGet(KEY)||'null');if(s&&s.T){T=Object.assign(T,s.T);T.f=Object.assign(emp(),T.f);cur=s.cur||0}}catch(e){}
+function save(){lsSet(KEY,JSON.stringify({T,cur}))}
+function len(s){return s.replace(/\s/g,'').length}
+function all(){return KEYS.map(k=>T.f[k]).join('')}
+function V(){return T.scen!=null?SCEN[T.scen].v:SCEN[0].v}
+function sub(t){let o=t;for(let i=0;i<3;i++)o=o.replace(/\{(\w+)\}/g,(m,k)=>V()[k]!=null?V()[k]:m);return o}
+function speak(t){if(!window.speechSynthesis){alert('此瀏覽器不支援朗讀');return}const u=new SpeechSynthesisUtterance(t);u.lang='zh-HK';speechSynthesis.cancel();speechSynthesis.speak(u)}
+function speakK(k){speak(T.f[k]||'')}
+function goto(i){if(i>0&&T.scen==null){alert('先揀一個故事!');cur=0}else cur=i;save();render();scrollTo(0,0)}
+function go(d){goto(Math.max(0,Math.min(4,cur+d)))}
+function topH(){return `<div class="steps">${STEPS.map((s,i)=>`<div class="st ${i==cur?'on':i<cur?'done':''}" onclick="goto(${i})"><b>${i+1}</b>${s}</div>`).join('')}</div>`}
+function setScen(i){T.scen=i;T.sel={};T.chain=[null,null,null,null];T.f=emp();save();render()}
+function step0(){return `<div class="card"><h2>① 揀一個故事</h2><div class="tip">改寫故事,可以改變時間、地點和人物。你想寫哪一個?</div>
+ ${SCEN.map((s,i)=>`<div class="sc ${T.scen==i?'sel':''}" onclick="setScen(${i})"><div class="ic">${s.icon}</div><div><b>${s.name}</b><span>${s.desc}</span></div></div>`).join('')}
+ ${T.scen!=null?`<div class="tip">✅ 好!主角是<b>${V().h}</b>,對手是<b>${V().f}</b>,地點是<b>${V().p}</b>。按「下一步」開始寫。</div>`:''}</div>`}
+function pick(k,j){const p=PARTS.find(x=>x.k==k);T.sel[k]=j;T.f[k]=sub(p.o[j][0]);save();render()}
+function pickC(i,j){T.chain[i]=T.chain[i]==j?null:j;T.f.tu=T.chain.map((v,x)=>v==null?'':sub(CHAIN[x].o[v])).join('');save();render()}
+function onIn(k){T.f[k]=document.getElementById('ta_'+k).value;save();const m=document.getElementById('meter');if(m)m.innerHTML=meter()}
+function meter(){const n=len(all());return `<div class="meter"><div style="width:${Math.min(100,n/GOAL*100)}%"></div></div><div class="cnt">全文 ${n} 字(目標約 ${GOAL} 字)</div>`}
+function box(p){const k=p.k;let body='';
+ if(k=='tu'){body=CHAIN.map((c,i)=>`<div style="font-size:24px;margin-top:8px"><b>${sub(c.n)}</b></div>`+c.o.map((o,j)=>`<button class="o ${T.chain[i]==j?'sel':''}" onclick="pickC(${i},${j})">${sub(o)}</button>`).join('')).join('')}
+ else body=p.o.map((o,j)=>`<button class="o ${T.sel[k]==j?'sel':''}" onclick="pick('${k}',${j})">${sub(o[0])}${o[1]?`<small>${o[1]}</small>`:''}</button>`).join('');
+ return `<div class="box"><h2 style="margin:0"><span class="gt">${p.l}</span>${p.e}</h2>${body}
+ <textarea id="ta_${k}" oninput="onIn('${k}')" placeholder="你揀的句子會出現在這裏。可以自己改一改!">${T.f[k]}</textarea>
+ <div class="cnt"><button class="s" onclick="speakK('${k}')">🔊 朗讀</button></div></div>`}
+function stepG(){const ks=GRP[cur];return `<div class="card"><h2>${['','②','③','④'][cur]} ${STEPS[cur]}</h2><div class="tip">${TIPS[cur]}</div>${ks.map(k=>box(PARTS.find(p=>p.k==k))).join('')}<div id="meter">${meter()}</div></div>`}
+function chk(){const t=all(),n=len(t);const acts=['撲','閃','躲','舉','揮','蹬','推','衝','跳','滾','彎','蹲','握','躍'].filter(w=>t.includes(w));
+ return [[n>=GOAL,'字數 '+n+'(目標約 '+GOAL+' 字)'],[KEYS.every(k=>len(T.f[k])>0),'九格都有寫(時景心・開突果・明決忘)'],[t.includes('「'),'有對話(用「」)'],[acts.length>=3,'有動作描寫('+(acts.join('、')||'未有')+')'],[t.includes('明白'),'有「我明白到」'],[t.includes('決定'),'有「我決定」'],[t.includes('永不會忘記'),'有「我永不會忘記」']].map(x=>(x[0]?'✅ ':'⬜ ')+x[1]).join('<br>')}
+function paras(){return [1,2,3].map(g=>GRP[g].map(k=>T.f[k]).join(''))}
+function copyAll(){const t='改寫《水滸傳・武松打虎》\n'+paras().map(x=>'　　'+x).join('\n');if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('已複製!'),()=>alert('複製失敗'));else alert('請手動選取')}
+function clearAll(){if(confirm('確定清除重寫?')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}
+function step4(){return `<div class="card"><h2>⑤ 我的文章</h2><h3 style="text-align:center;font-size:28px;margin:6px">改寫《水滸傳・武松打虎》</h3>
+ ${paras().map(x=>`<p style="text-indent:2em;margin:6px 0">${x||'(未有內容)'}</p>`).join('')}
+ <div id="meter">${meter()}</div><div class="chk">${chk()}</div>
+ <div class="noprint"><button onclick="speak(all())">🔊 朗讀全文</button><button onclick="copyAll()">📋 複製</button><button class="g" onclick="window.print()">🖨 列印</button><button class="g" onclick="clearAll()">🗑 重寫</button></div></div>`}
+function render(){document.getElementById('top').innerHTML=topH();const a=document.getElementById('app');
+ a.innerHTML=cur==0?step0():cur<=3?stepG():step4();
+ document.getElementById('nx').style.display=cur==4?'none':'';document.getElementById('pv').style.display=cur==0?'none':''}
+render();
+</script></body></html>
