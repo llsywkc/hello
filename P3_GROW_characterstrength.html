@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的性格強項</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Microsoft JhengHei","PingFang HK","Noto Sans TC",sans-serif;height:100vh;overflow:hidden;color:#333}
+.slide{display:flex;height:100vh;padding:3vh 5vw 10vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(20px)}to{opacity:1}}
+h1{font-size:7vw;color:#fff;text-shadow:0 .5vw 0 rgba(0,0,0,.2)}
+h2{font-size:3.6vw;margin-bottom:2vh}
+.big{font-size:14vw;line-height:1.1}
+.sub{font-size:3vw;margin-top:2vh}
+.qnum{background:#ff6b6b;color:#fff;font-size:3vw;padding:.5vh 3vw;border-radius:5vw;margin-bottom:1.5vh}
+.q{font-size:4.2vw;font-weight:bold;margin-bottom:3vh}
+.opts{display:flex;gap:2.5vw;width:100%;justify-content:center}
+.opt{flex:1;max-width:30vw;background:#fff;border-radius:2.5vw;padding:2vh 1.5vw;box-shadow:0 .6vw 0 rgba(0,0,0,.15);border:.5vw solid}
+.opt:nth-child(1){border-color:#ff6b6b}.opt:nth-child(2){border-color:#4dabf7}.opt:nth-child(3){border-color:#51cf66}
+.pic{font-size:7vw;line-height:1.2}
+.letter{display:inline-block;width:5vw;height:5vw;line-height:5vw;border-radius:50%;color:#fff;font-size:3.2vw;font-weight:bold;margin:1vh 0}
+.opt:nth-child(1) .letter{background:#ff6b6b}.opt:nth-child(2) .letter{background:#4dabf7}.opt:nth-child(3) .letter{background:#51cf66}
+.txt{font-size:2.5vw;line-height:1.4}
+table{border-collapse:separate;border-spacing:.6vw;font-size:2.2vw;background:#fff;border-radius:2vw;padding:1vw}
+td,th{padding:.8vh 2vw;border-radius:1vw}th{background:#ffe066}td{background:#f1f3f5}
+table td:first-child{font-size:3.4vw;text-align:center}
+.steps{font-size:3.2vw;text-align:left;line-height:1.7;background:#fff;padding:3vh 4vw;border-radius:3vw}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;width:100%}
+.card{background:#fff;border-radius:2.5vw;padding:2vh 1vw;box-shadow:0 .6vw 0 rgba(0,0,0,.15);cursor:pointer;transition:transform .15s}
+.card:hover{transform:scale(1.04)}
+.card .pic{font-size:7vw}.card b{font-size:3vw;display:block}
+.say{font-size:4vw;background:#fff;padding:2vh 3vw;border-radius:3vw;margin:2vh 0}
+.off{font-size:3.4vw;font-weight:bold;color:#333;background:rgba(255,255,255,.7);padding:1vh 3vw;border-radius:3vw;margin-bottom:1.5vh}
+.tag{font-size:2.4vw;color:#fff;background:rgba(0,0,0,.35);padding:.5vh 2vw;border-radius:5vw}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:2.5vw;width:80vw;margin-top:3vh}
+.mb{font-size:3.6vw;font-weight:bold;color:#fff;border:0;border-radius:3vw;padding:3.5vh 1vw;cursor:pointer;box-shadow:0 .6vw 0 rgba(0,0,0,.25);font-family:inherit}
+.mb:hover{transform:scale(1.04)}
+.gb{font-size:2.8vw;font-weight:bold;border:0;border-radius:5vw;padding:1.2vh 3vw;margin-top:2.5vh;cursor:pointer;background:#fff;box-shadow:0 .4vw 0 rgba(0,0,0,.2);font-family:inherit}
+.nav{position:fixed;bottom:2vh;width:100%;display:flex;justify-content:center;gap:1.5vw;align-items:center;z-index:9}
+.nav button{font-size:2.2vw;padding:.8vh 2vw;border:0;border-radius:5vw;background:#fff;box-shadow:0 .3vw 0 rgba(0,0,0,.2);cursor:pointer;font-family:inherit}
+#pg{font-size:2vw;color:#fff;background:rgba(0,0,0,.35);padding:.3vh 1.5vw;border-radius:5vw;min-width:8vw;text-align:center}
+.v{visibility:hidden}
+</style></head><body>
+<div id="app"></div>
+<div class="nav">
+<button onclick="show('home',0)">🏠 主畫面</button>
+<button id="pv" onclick="step(-1)">◀</button><span id="pg"></span><button id="nx" onclick="step(1)">▶</button>
+<button onclick="show('quiz',0)">🔄 重做測驗</button>
+<button onclick="show('how',0)">🧮 計分方法</button>
+<button onclick="show('str',0)">🦸 六個稱號</button>
+</div>
+<script>
+const P={"🌟":["好奇探險家","我想知點解，仲想試吓新方法！","智慧與知識","#ffd43b","好奇心、創造力、喜愛學習"],
+"🔥":["勇敢先鋒","就算有啲驚，我都肯試第一步！","勇氣","#ff8787","勇敢、毅力、正直"],
+"❤️":["暖心慈善家","我留意到你唔開心，可以陪吓你。","仁愛","#f783ac","愛、仁慈、社交智慧"],
+"🤝":["合作小隊長","人人都有份，我哋一齊嚟！","公義","#74c0fc","團隊精神、公平、領導才能"],
+"🐢":["穩陣大將軍","唔使急，睇清楚先做。","節制","#8ce99a","審慎、自我規範"],
+"🌈":["希望開心果","睇到開心嘅事；做錯咗，都可以再試。","靈性與超越","#b197fc","希望、感恩、幽默感"]};
+const Q=[
+["第一次玩新遊戲，你會……","#fff3bf",[["🎲✨","試吓可唔可以玩出新玩法。"],["🎮⛰️","揀一關有啲難嘅，試吓過唔過到。"],["👫🏠","搵個朋友或者屋企人一齊玩。"]]],
+["見到同學小息唔開心，你會……","#d0ebff",[["😢🫂","行過去陪吓佢，聽佢講。"],["👥↔️","請圍住嘅同學行開少少，留啲位俾佢。"],["😄🤡","如果佢想聽，我就講個笑話氹吓佢。"]]],
+["分組做手工，你會……","#d3f9d8",[["✋🧒","睇吓有冇人未有工作，叫埋佢一齊做。"],["👀📝","先睇清楚點做，再一步一步做。"],["💡🎨","諗幾個唔同款式，俾大家揀。"]]],
+["唔小心整爛咗班房嘅嘢，你會……","#ffe3e3",[["🧸💔🗣️","就算驚俾人鬧，都會同老師講係我整爛嘅。"],["🐢⚠️","記住邊一步要小心啲，下次唔好咁急。"],["💪🌱","提醒自己：「今次做錯，唔代表下次都做唔好。」"]]],
+["放學後有啲空閒時間，你會……","#e5dbff",[["🏠🧹","幫屋企人做一樣小事。"],["📚❓","搵一本有趣嘅書睇，或者問吓「點解」。"],["🎒🧸","執好自己嘅嘢，先至去玩。"]]],
+["同同學一齊上台前，你有啲緊張，你會……","#ffec99",[["🎭🤝","同隊友講：「我哋互相提提對方，唔怕漏咗。」"],["😊🎶","諗起同大家一齊練習嘅開心時刻。"],["🎤😬","就算有少少驚，都試吓行上台講第一句。"]]]];
+const L="ABC",ks=Object.keys(P);
+const bg=(c,t)=>`<div class="slide" style="background:${c}">${t}</div>`;
+const how1=bg("#e3fafc",`<h2>📝 答完啦！一齊數圖案</h2><div class="steps">① 睇你圈咗嘅 6 個圖案<br>② 數一數：🌟 有幾多個？🔥 有幾多個？……<br>③ 喺答題紙下面，寫低每個圖案嘅數字<br>④ 邊個數字最大？就係你今次最常用嘅強項！</div>`);
+const how2=bg("#fff3bf",`<h2>🧮 例子</h2><div class="steps">我圈咗：🔥 ❤️ 🌟 🌈 🌟 🤝<br>→ 🌟 有 <b>2</b> 個，其他各 1 個<br>→ 🌟 最多！我係「好奇探險家」<br><br>同分？兩個都係你嘅強項！<br>每款各 1 個？揀一個你最想分享嘅！</div>`);
+const G={
+home:[bg("linear-gradient(135deg,#ff922b,#f06595,#845ef7)",`<div class="big" style="font-size:9vw">🦸‍♀️🦸‍♂️</div><h1>我的性格強項</h1><div class="menu">
+<button class="mb" style="background:#ff6b6b" onclick="show('quiz',0)">▶ 開始測驗</button>
+<button class="mb" style="background:#4dabf7" onclick="show('how',0)">🧮 計分方法</button>
+<button class="mb" style="background:#51cf66" onclick="show('str',0)">🦸 六個稱號</button>
+<button class="mb" style="background:#845ef7" onclick="show('str',7)">📖 官方強項表</button></div>`)],
+quiz:[bg("#fff9db",`<h2>心理測驗玩法</h2><div class="steps">1️⃣ 睇大螢幕，每題聽老師讀<br>2️⃣ 揀一個最似你平時會做嘅做法<br>3️⃣ 喺答題紙上，<b>圈出 A、B 或 C</b><br>4️⃣ 冇標準答案！唔使揀你覺得最叻嗰個<br>5️⃣ 答完 6 題，數一數你圈咗幾多個圖案 ✨</div>`),
+...Q.map((q,i)=>bg(q[1],`<div class="qnum">第 ${i+1} 題 / 6</div><div class="q">${q[0]}</div><div class="opts">${q[2].map((o,j)=>`<div class="opt"><div class="pic">${o[0]}</div><div class="letter">${L[j]}</div><div class="txt">${o[1]}</div></div>`).join("")}</div>`)),
+how1,how2,
+bg("linear-gradient(135deg,#845ef7,#f06595)",`<div class="big">🥁</div><h1>準備好未？</h1><button class="gb" onclick="show('str',0)">🎉 揭曉我嘅性格強項！</button>`)],
+how:[how1,how2],
+str:[bg("#fff",`<h2>六種性格強項 · 撳一個睇詳細</h2><div class="cards">${ks.map((k,i)=>`<div class="card" style="background:${P[k][3]}" onclick="show('str',${i+1})"><div class="pic">${k}</div><b>${P[k][0]}</b></div>`).join("")}</div><button class="gb" onclick="show('str',7)">📖 官方強項表</button>`),
+...ks.map(k=>bg(P[k][3],`<div class="big">${k}</div><h1 style="font-size:6vw">${P[k][0]}</h1><div class="say">「${P[k][1]}」</div><div class="off">官方強項：${P[k][4]}</div><span class="tag">美德：${P[k][2]}</span><button class="gb" onclick="show('str',0)">⬅ 返回六個稱號</button>`)),
+bg("#fff",`<h2>📖 圖案、稱號同官方強項名</h2><table><tr><th>圖案</th><th>小朋友稱號</th><th>官方強項名（主打）</th><th>所屬美德</th></tr>${ks.map(k=>`<tr><td>${k}</td><td><b>${P[k][0]}</b></td><td>${P[k][4]}</td><td>${P[k][2]}</td></tr>`).join("")}</table>`),
+bg("#fff9db",`<div class="big">🌟🔥❤️🤝🐢🌈</div><h2 style="margin-top:3vh">呢個結果只講你今次點揀</h2><div class="steps" style="text-align:center">唔係話你得一種強項。<br>每個人都有好多種強項！<br>官方有 24 個強項，今次只試咗其中一部分。<br>邊一題你想同大家分享？</div>`)]};
+let g="home",i=0;
+function show(a,b){g=a;i=b;const n=G[g].length;document.getElementById("app").innerHTML=G[g][i];
+document.getElementById("pg").textContent=g=="home"?"主畫面":(i+1)+" / "+n;
+document.getElementById("pv").classList.toggle("v",g=="home"||i==0);
+document.getElementById("nx").classList.toggle("v",g=="home"||i==n-1)}
+function step(d){const n=G[g].length;if(g=="home")return;show(g,Math.max(0,Math.min(n-1,i+d)))}
+document.addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key))step(1);if(["ArrowLeft","PageUp"].includes(e.key))step(-1);if(e.key=="Escape"||e.key=="Home")show('home',0)});
+show('home',0);
+</script></body></html>
