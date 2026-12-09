@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>超級四素句＋量詞大冒險</title>
+<style>
+*{box-sizing:border-box;font-family:"Microsoft JhengHei","PingFang HK","Noto Sans TC",sans-serif}
+body{margin:0;min-height:100vh;color:#222;background:#FFF3B0;background-image:radial-gradient(#FFD166 3px,transparent 3px),radial-gradient(#8ADFD0 3px,transparent 3px);background-size:48px 48px;background-position:0 0,24px 24px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:#fff;border:6px solid #222;border-radius:28px;box-shadow:10px 10px 0 #222;padding:22px}
+h1{font-size:clamp(38px,7vw,76px);margin:0 0 14px;text-align:center;letter-spacing:4px;color:#FF4D6D;text-shadow:4px 4px 0 #222;-webkit-text-stroke:2px #222}
+.pattern{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 18px;font-size:clamp(18px,2.6vw,30px);font-weight:900}
+.pattern span.p{border:5px solid #222;border-radius:16px;padding:4px 16px;box-shadow:4px 4px 0 #222;background:#fff}
+.pattern span.p.pu{background:#FFE066;padding:4px 12px}
+.pb{display:inline-block;border:4px solid #222;border-radius:10px;background:#FFE066;padding:0 6px;margin:0 3px;line-height:1.1}
+.pb.cur{animation:pulse 1.4s infinite;background:#FFF3BF;border-style:dashed}
+.pb.dim{opacity:.4;border-style:dashed;background:#fff}
+.c0{color:#E03131}.c1{color:#1C7ED6}.c2{color:#2F9E44}.c3{color:#F76707}
+.btn{font-size:clamp(18px,2.4vw,28px);font-weight:bold;border:5px solid #222;border-radius:18px;padding:10px 20px;background:#FFD166;box-shadow:6px 6px 0 #222;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #222}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #222}
+.btn.green{background:#7AE582}.btn.blue{background:#74C0FC}.btn.pink{background:#FFA6C9}.btn.gray{background:#E9ECEF}
+.settings{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;margin-bottom:20px;font-size:clamp(16px,2vw,22px);font-weight:bold}
+.settings select,.settings input{font-size:inherit;border:4px solid #222;border-radius:12px;padding:4px 8px;background:#fff;width:auto}
+.settings input{width:80px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.lv{border:6px solid #222;border-radius:24px;padding:18px;box-shadow:8px 8px 0 #222;cursor:pointer;text-align:center;transition:transform .1s}
+.lv:hover{transform:translate(-3px,-3px) rotate(-1deg)}
+.lv .ic{font-size:60px}.lv .nm{font-size:clamp(22px,2.6vw,30px);font-weight:900;margin:6px 0}.lv .ds{font-size:clamp(16px,1.8vw,20px);font-weight:bold}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.top .btn{padding:6px 14px;font-size:clamp(16px,2vw,22px)}
+.lvname{font-size:clamp(20px,3vw,32px);font-weight:900;border:5px solid #222;border-radius:16px;padding:6px 16px;box-shadow:5px 5px 0 #222}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0 14px;flex-wrap:wrap}
+.dot{width:26px;height:26px;border:4px solid #222;border-radius:50%;background:#fff}
+.dot.now{background:#FFD166;transform:scale(1.25)}.dot.ok{background:#7AE582}.dot.no{background:#FF8FA3}
+.qno{display:inline-block;border:4px solid #222;border-radius:14px;padding:2px 14px;font-weight:900;font-size:clamp(18px,2.4vw,26px);background:#FFD166;box-shadow:4px 4px 0 #222}
+.qtext{font-size:clamp(24px,3.6vw,42px);font-weight:900;margin:14px 0;line-height:1.5}
+.sent{font-size:clamp(28px,4.6vw,56px);font-weight:900;line-height:1.8;border:5px dashed #222;border-radius:20px;padding:14px 18px;background:#FFF9DB;margin:12px 0;text-align:center}
+.adjpill{display:inline-block;font-size:clamp(22px,3.2vw,36px);font-weight:900;border:5px solid #222;border-radius:30px;padding:6px 22px;background:#B197FC;box-shadow:5px 5px 0 #222;margin:8px 0}
+.slot{font-size:clamp(22px,3.4vw,40px);font-weight:900;width:1.6em;height:1.6em;border:5px solid #222;border-radius:50%;background:#FFD166;margin:0 6px;cursor:pointer;box-shadow:4px 4px 0 #222;vertical-align:middle;animation:pulse 1.4s infinite}
+.slot:hover{background:#74C0FC}
+.slot.bad{background:#FF8FA3;animation:shake .4s;opacity:.6;cursor:not-allowed}
+.hl{background:#B197FC;border:4px solid #222;border-radius:12px;padding:0 8px;margin:0 3px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;font-size:clamp(22px,3.2vw,38px);font-weight:900;border:6px solid #222;border-radius:22px;padding:14px 18px;box-shadow:7px 7px 0 #222;cursor:pointer;transition:transform .08s}
+.opt:hover{transform:translate(-2px,-2px)}
+.opt .lt{flex:none;width:1.6em;height:1.6em;border:5px solid #222;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.opt:nth-child(1){background:#FFADAD}.opt:nth-child(2){background:#FFD6A5}.opt:nth-child(3){background:#CAFFBF}.opt:nth-child(4){background:#9BF6FF}
+.opt.bad{background:#ddd!important;animation:shake .4s;opacity:.55;cursor:not-allowed}
+.opt.good{background:#7AE582!important;animation:pop .5s}
+.catrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:16px}
+.catbtn{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(22px,3vw,36px);font-weight:900;border:6px solid;border-radius:20px;padding:14px 8px;box-shadow:6px 6px 0 #222;cursor:pointer}
+.catbtn .lt2{width:1.5em;height:1.5em;border:4px solid #222;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:.8em;color:#222}
+.catbtn:hover{transform:translate(-2px,-2px)}
+.catbtn.bad{background:#ddd!important;animation:shake .4s;opacity:.5;cursor:not-allowed}
+.slotrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start;margin:14px 0}
+.oslot{min-width:96px;min-height:76px;border:6px dashed #222;border-radius:18px;background:#FFF9DB;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 10px;font-size:clamp(18px,2.6vw,32px);font-weight:900;cursor:pointer;text-align:center}
+.oslot.ps{min-width:68px;background:#FFF3BF}
+.oslot.as{background:#EDE7FF}
+.oslot small{font-size:.5em;color:#666}
+.oslot.f{border-style:solid;background:#FFD166;box-shadow:5px 5px 0 #222}
+.oslot.ps.f{background:#FFE066}
+.oslot.as.f{background:#B197FC}
+.oslot.bad{background:#FF8FA3!important;animation:shake .4s}
+.pool{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:18px 0;min-height:90px}
+.tile{font-size:clamp(20px,3vw,36px);font-weight:900;border:6px solid #222;border-radius:20px;padding:10px 18px;box-shadow:6px 6px 0 #222;cursor:pointer;background:#9BF6FF}
+.tile:nth-child(2n){background:#FFADAD}.tile:nth-child(3n){background:#CAFFBF}.tile:nth-child(5n){background:#FFD6A5}
+.tile.pt{background:#FFE066!important;min-width:76px;text-align:center;color:#222!important;border-color:#222!important}
+.tile.ad{background:#B197FC!important}
+.tile.sel{outline:8px solid #222;transform:translateY(-6px) scale(1.06)}
+.tile.dead{background:#ddd!important;opacity:.5;cursor:not-allowed;text-decoration:line-through}
+.tile.wrongt{background:#FF8FA3!important;animation:shake .4s}
+.tile:hover{transform:translate(-2px,-2px)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+.stp{border:4px solid #222;border-radius:14px;padding:3px 14px;font-weight:900;font-size:clamp(15px,2vw,22px);background:#fff;opacity:.55}
+.stp.on{background:#FFD166;opacity:1;transform:scale(1.08)}.stp.dn{background:#B9FBC0;opacity:1}
+.pic{text-align:center;margin:8px 0}
+.pic img{max-width:100%;max-height:300px;border:6px solid #222;border-radius:22px;box-shadow:8px 8px 0 #222;background:#fff}
+.pic .missmsg{display:none;font-size:clamp(16px,2vw,22px);font-weight:bold;border:5px dashed #222;border-radius:18px;padding:30px 16px;background:#FFF9DB}
+.pic.miss img{display:none}.pic.miss .missmsg{display:block}
+.wc{display:inline-block;font-weight:900;border:5px solid #222;border-radius:16px;padding:2px 12px;margin:4px 3px;font-size:clamp(22px,3.4vw,42px);line-height:1.4;background:#fff}
+.wc.cur{border-style:dashed;background:#FFF9DB;animation:pulse 1.4s infinite}
+.wc.dim{opacity:.45;border-style:dashed;background:#fff;color:#555!important;border-color:#999!important}
+.gap{font-size:clamp(22px,3.2vw,38px);font-weight:900;width:1.5em;height:1.5em;border:5px dashed #222;border-radius:50%;background:#FFF3BF;cursor:pointer;margin:0 2px;vertical-align:middle;animation:pulse 1.4s infinite}
+.gap.bad{background:#FF8FA3;animation:shake .4s;opacity:.5;cursor:not-allowed}
+.aslot{font-size:clamp(22px,3.2vw,38px);font-weight:900;min-width:1.6em;height:1.5em;border:5px dashed #7048E8;border-radius:14px;background:#EDE7FF;cursor:pointer;margin:0 3px;vertical-align:middle;animation:pulse 1.4s infinite;color:#7048E8}
+.aslot.bad{background:#FF8FA3;animation:shake .4s}
+.gpicks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:10px 0 20px}
+.gpick{border:6px solid #222;border-radius:22px;box-shadow:7px 7px 0 #222;padding:10px;text-align:center;cursor:pointer;transition:transform .1s}
+.gpick:hover{transform:translate(-3px,-3px) rotate(-1deg)}
+.gpick img{width:100%;height:130px;object-fit:cover;border:4px solid #222;border-radius:14px;background:#fff}
+.gpick .gn{font-size:clamp(22px,2.8vw,32px);font-weight:900;margin-top:6px}
+.fb{margin-top:18px;border:6px solid #222;border-radius:22px;padding:14px 18px;font-size:clamp(20px,2.8vw,32px);font-weight:900;display:none;box-shadow:6px 6px 0 #222}
+.fb.ok{display:block;background:#B9FBC0}.fb.no{display:block;background:#FFC9DE}
+.fb small{display:block;font-size:.72em;margin-top:6px;font-weight:bold}
+.nextrow{text-align:center;margin-top:16px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50}
+.overlay.on{display:flex}
+.pick{background:#fff;border:8px solid #222;border-radius:32px;box-shadow:12px 12px 0 #222;padding:30px 60px;text-align:center}
+.pick .num{font-size:clamp(90px,16vw,200px);font-weight:900;color:#FF4D6D;-webkit-text-stroke:4px #222;line-height:1}
+.stars{font-size:clamp(50px,9vw,100px)}
+.end{text-align:center}
+.end .big{font-size:clamp(28px,5vw,56px);font-weight:900;margin:10px 0}
+.fall{position:fixed;top:-60px;font-size:36px;z-index:60;pointer-events:none;animation:fall 3s linear forwards}
+.hide{display:none!important}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="home" class="card">
+  <h1>超級四素句</h1>
+  <div class="pattern"><span class="p c0">時間</span><span class="p pu">，</span><span class="p c1">人物</span><span class="p c2">地點</span><span class="p c3">事情</span><span class="p pu">。</span></div>
+  <div class="settings">
+    <label>每關題數：
+      <select id="cnt"><option value="1">1 題（快速）</option><option value="3" selected>3 題（課堂）</option><option value="5">5 題</option><option value="99">全部</option></select>
+    </label>
+    <label>快閃次序：
+      <select id="sortMode"><option value="seq" selected>按次序（較易）</option><option value="rand">隨機次序（較難）</option></select>
+    </label>
+    <label>學生人數：<input id="pmax" type="number" min="2" max="60" value="18"></label>
+    <button class="btn gray" id="muteBtn">🔊 聲效：開</button>
+    <button class="btn pink" onclick="pickStudent()">🎲 抽選學生</button>
+  </div>
+  <div class="levels" id="levels"></div>
+</div>
+
+<div id="game" class="card hide">
+  <div class="top">
+    <div class="lvname" id="lvname"></div>
+    <div>
+      <button class="btn green hide" id="switchBtn" onclick="showScenePicker()">🔀 換組別</button>
+      <button class="btn pink" onclick="pickStudent()">🎲 抽選學生</button>
+      <button class="btn gray" id="muteBtn2">🔊</button>
+      <button class="btn blue" onclick="goHome()">🏠 關卡</button>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div><span class="qno" id="qno"></span></div>
+  <div id="qarea"></div>
+  <div class="fb" id="fb"></div>
+  <div class="nextrow"><button class="btn green hide" id="nextBtn" onclick="nextQ()">下一題 ➜</button></div>
+</div>
+
+<div id="end" class="card end hide">
+  <div class="stars" id="stars"></div>
+  <div class="big" id="endtxt"></div>
+  <div class="big" id="endscore"></div>
+  <button class="btn green" onclick="startLevel(curLv)">🔁 再玩一次</button>
+  <button class="btn blue" onclick="goHome()">🏠 回到關卡</button>
+</div>
+
+</div>
+
+<div class="overlay" id="pickov" onclick="closePick()">
+  <div class="pick"><div style="font-size:clamp(22px,3vw,36px);font-weight:900">請這位同學上前挑戰！</div><div class="num" id="picknum">?</div><div style="font-weight:bold;margin-top:10px">（點擊任何位置關閉）</div></div>
+</div>
+
+<script>
+const L=['A','B','C','D','E'];
+const GC=['#FFADAD','#FFD6A5','#FDFFB6','#CAFFBF','#9BF6FF','#B197FC'];
+const fmt=s=>s.replace(/[，。]/g,m=>'<span class="pb">'+m+'</span>');
+const mc=(s,q,o,a,e)=>({t:'mc',s,q,o,a,e});
+const adjq=(s,o,n)=>({t:'mc',s,q:'哪一個形容詞最合適？',o,a:0,e:o[0]+'的'+n+'最合適，其他詞語不能形容'+n+'。'});
+const pos=(seg,adj,a)=>({t:'pos',seg,adj,a});
+const parse=str=>str.split('|').map(x=>{const i=x.lastIndexOf(':');return [x.slice(0,i),x.slice(i+1)];});
+const ord=(str)=>({t:'ord',tk:parse(str)});
+const cards=(str)=>({t:'ord',colored:true,tk:parse(str)});
+const sortq=(str)=>({t:'sort',tk:parse(str)});
+const tf=(s,claim,a,e)=>({t:'tf',s,claim,a,e});
+const scene=o=>Object.assign({t:'scene'},o);
+const CLS={t:'c0',p:'c1',l:'c2',e:'c3'};
+const LAB={t:'時間',p:'人物',l:'地點',e:'事情',a:'形容詞'};
+function labOf(tk){return tk[1]==='u'?(tk[0]==='，'?'逗號':'句號'):LAB[tk[1]];}
+const CATS=[['t','時間','甚麼時候？'],['p','人物','誰？'],['l','地點','在哪裏？'],['e','事情','做甚麼？']];
+const COL={t:'#E03131',p:'#1C7ED6',l:'#2F9E44',e:'#F76707',a:'#7048E8',u:'#222222'};
+const TINT={t:'#FFE3E3',p:'#D0EBFF',l:'#D3F9D8',e:'#FFE8CC',a:'#EDE7FF',u:'#FFE066'};
+const SORTOPT=[['t','時間'],['p','人物'],['l','地點'],['e','事情'],['u','標點']];
+
+
+/* ===== 量詞／數量詞關卡 ===== */
+const NN=['一','兩','三','四','五','六','七'];
+const nopt=a=>{const s=new Set([a]);while(s.size<4)s.add(NN[Math.floor(Math.random()*NN.length)]);return [...s]};
+const bm=(a,o)=>({a,o,k:'m'}),bn=n=>({a:n,o:nopt(n),k:'n'}),ba=(a,o)=>({a,o,k:'a'});
+const mwq=(p,s,b,e)=>({t:'mw',p,s,b,e});
+const msc=(p,s,items,e)=>{const b=[];items.forEach(([n,m,o])=>{b.push(bn(n));b.push(bm(m,o));});return mwq(p,s,b,e||items.map(x=>x[0]+x[1]).join('、')+'，要留意數量和量詞配對。');};
+const mca=(p,n,m,mo,adj,ao,noun,e)=>mwq(p,'{0}{1}{2}的'+noun,[bn(n),bm(m,mo),ba(adj,ao)],e);
+const MW1=[
+mwq('','一{0}書',[bm('本',['本','張','枝','隻'])],'書用「本」。'),
+mwq('','一{0}鉛筆',[bm('枝',['枝','本','條','個'])],'筆用「枝」。'),
+mwq('','一{0}貓',[bm('隻',['隻','條','張','本'])],'小動物用「隻」。'),
+mwq('','一{0}魚',[bm('條',['條','隻','個','朵'])],'魚是長長的，用「條」。'),
+mwq('','一{0}桌子',[bm('張',['張','把','本','棵'])],'桌子有平面，用「張」。'),
+mwq('','一{0}蘋果',[bm('個',['個','條','枝','輛'])],'蘋果用「個」。'),
+mwq('','一{0}汽車',[bm('輛',['輛','隻','朵','件'])],'車用「輛」。'),
+mwq('','一{0}花',[bm('朵',['朵','棵','條','個'])],'一朵花用「朵」。'),
+mwq('','一{0}雨傘',[bm('把',['把','張','條','本'])],'雨傘用「把」。'),
+mwq('','一{0}衣服',[bm('件',['件','條','個','隻'])],'衣服用「件」。')];
+const MW2=[
+mwq('','一{0}可愛的小狗',[bm('隻',['隻','條','張','本'])],'小狗是動物，用「隻」。'),
+mwq('','一{0}漂亮的裙子',[bm('條',['條','件','隻','把'])],'裙子用「條」。'),
+mwq('','一{0}高大的樹',[bm('棵',['棵','朵','枝','個'])],'樹用「棵」。'),
+mwq('','一{0}厚厚的書',[bm('本',['本','張','條','隻'])],'書用「本」。'),
+mwq('','一{0}美麗的花',[bm('朵',['朵','輛','把','件'])],'花用「朵」。'),
+mwq('','一{0}明亮的星星',[bm('顆',['顆','條','張','隻'])],'星星用「顆」。'),
+mwq('','一{0}新鮮的蘋果',[bm('個',['個','把','枝','條'])],'蘋果用「個」。'),
+mwq('','一{0}長長的繩子',[bm('條',['條','隻','朵','個'])],'繩子長長的，用「條」。'),
+mwq('','一{0}紅色的跑車',[bm('輛',['輛','張','件','本'])],'車用「輛」。'),
+mwq('','一{0}新的外套',[bm('件',['件','棵','顆','把'])],'外套用「件」。')];
+const MW3=[
+mwq('','一{0}{1}的雨傘',[bm('把',['把','張','隻','條']),ba('黃色',['黃色','高大','甜甜','吵鬧'])],'雨傘用「把」，可以有顏色。'),
+mwq('','一{0}{1}的小鳥',[bm('隻',['隻','條','本','件']),ba('美麗',['美麗','冰冷','圓形','沉重'])],'小鳥用「隻」。'),
+mwq('','一{0}{1}的大樹',[bm('棵',['棵','朵','張','個']),ba('高大',['高大','細小','香甜','安靜'])],'大樹用「棵」，高大最合適。'),
+mwq('','一{0}{1}的毛巾',[bm('條',['條','枝','輛','本']),ba('柔軟',['柔軟','明亮','勇敢','吵鬧'])],'毛巾用「條」。'),
+mwq('','一{0}{1}的桌子',[bm('張',['張','把','件','隻']),ba('堅固',['堅固','開心','香噴噴','害羞'])],'桌子用「張」，堅固是形容桌子。'),
+mwq('','一{0}{1}的蛋糕',[bm('個',['個','條','隻','朵']),ba('香甜',['香甜','生氣','高大','安靜'])],'蛋糕用「個」，香甜形容味道。'),
+mwq('','一{0}{1}的巴士',[bm('輛',['輛','張','棵','本']),ba('擁擠',['擁擠','柔軟','香甜','害怕'])],'巴士用「輛」。'),
+mwq('','一{0}{1}的星星',[bm('顆',['顆','條','把','件']),ba('閃亮',['閃亮','沉重','苦澀','肥胖'])],'星星用「顆」，閃亮最合適。')];
+const MW4=[
+msc('🐱🐱🐱','{0}{1}貓',[['三','隻',['隻','條','張','本']]],'數一數有 3 隻貓，小動物用「隻」。'),
+msc('📚📚📚📚📚','{0}{1}書',[['五','本',['本','枝','張','隻']]],'數一數有 5 本書。'),
+msc('🍎🍎🍎🍎','{0}{1}蘋果',[['四','個',['個','條','把','件']]],'數一數有 4 個蘋果。'),
+msc('🌸🌸','{0}{1}花',[['兩','朵',['朵','棵','輛','隻']]],'2 通常讀「兩」：兩朵花。'),
+msc('🚗🚗🚗🚗🚗🚗','{0}{1}汽車',[['六','輛',['輛','張','條','顆']]],'數一數有 6 輛汽車。'),
+msc('🐟🐟🐟','{0}{1}魚',[['三','條',['條','隻','個','把']]],'魚用「條」。'),
+msc('✏️✏️✏️✏️','{0}{1}鉛筆',[['四','枝',['枝','本','張','件']]],'筆用「枝」。'),
+msc('⭐⭐⭐⭐⭐⭐⭐','{0}{1}星星',[['七','顆',['顆','條','把','隻']]],'星星用「顆」。'),
+msc('☂️☂️','{0}{1}雨傘',[['兩','把',['把','件','張','本']]],'雨傘用「把」。'),
+msc('👕👕👕👕👕','{0}{1}衣服',[['五','件',['件','條','個','朵']]],'衣服用「件」。')];
+const MW5=[
+mca('🐱🐱🐱','三','隻',['隻','條','張','本'],'肥胖',['肥胖','香甜','鋒利','冰涼'],'貓','3 隻肥胖的貓。'),
+mca('🌹🌹🌹🌹','四','朵',['朵','棵','輛','隻'],'美麗',['美麗','沉重','吵鬧','苦澀'],'花','4 朵美麗的花。'),
+mca('🚌🚌','兩','輛',['輛','張','條','把'],'巨大',['巨大','香甜','柔軟','害羞'],'巴士','2 要讀「兩」：兩輛巨大的巴士。'),
+mca('🍎🍎🍎🍎🍎','五','個',['個','條','枝','件'],'新鮮',['新鮮','勇敢','高大','吵鬧'],'蘋果','5 個新鮮的蘋果。'),
+mca('📚📚','兩','本',['本','張','枝','隻'],'有趣',['有趣','香甜','冰冷','鋒利'],'故事書','兩本有趣的故事書。'),
+mca('🌳🌳🌳🌳','四','棵',['棵','朵','個','輛'],'高大',['高大','香甜','柔軟','吵鬧'],'樹','4 棵高大的樹。'),
+mca('🧣🧣','兩','條',['條','件','隻','把'],'暖和',['暖和','堅硬','吵鬧','苦澀'],'圍巾','兩條暖和的圍巾。'),
+mca('⭐⭐⭐⭐⭐','五','顆',['顆','條','把','件'],'閃亮',['閃亮','沉重','苦澀','肥胖'],'星星','5 顆閃亮的星星。'),
+mca('☂️☂️☂️','三','把',['把','件','本','顆'],'彩色',['彩色','香甜','吵鬧','沉重'],'雨傘','3 把彩色的雨傘。'),
+mca('🐟🐟🐟🐟','四','條',['條','隻','個','把'],'金色',['金色','吵鬧','香甜','堅硬'],'魚','4 條金色的魚。')];
+const MWSC=[
+msc('🌳🌳🌳　🐦🐦','公園裏有{0}{1}高大的樹，還有{2}{3}可愛的小鳥。',[['三','棵',['棵','朵','隻','條']],['兩','隻',['隻','條','把','個']]]),
+msc('📚📚📚📚📚　✏️✏️✏️','書桌上放着{0}{1}厚厚的書和{2}{3}新的鉛筆。',[['五','本',['本','張','枝','件']],['三','枝',['枝','本','條','顆']]]),
+msc('🐟🐟🐟🐟　🪨🪨','魚缸裏有{0}{1}金色的魚和{2}{3}圓圓的石頭。',[['四','條',['條','隻','個','把']],['兩','顆',['顆','條','張','輛']]]),
+msc('👕👕👕　👖👖','衣櫃裏掛着{0}{1}白色的衣服和{2}{3}藍色的褲子。',[['三','件',['件','條','隻','把']],['兩','條',['條','件','朵','本']]]),
+msc('🚗🚗🚗🚗　☂️☂️☂️','下雨天，街上有{0}{1}紅色的汽車，行人撐着{2}{3}彩色的雨傘。',[['四','輛',['輛','隻','張','棵']],['三','把',['把','件','本','顆']]]),
+msc('🎂　🕯️🕯️🕯️🕯️🕯️','桌上有{0}{1}美味的蛋糕，蛋糕上插着{2}{3}紅色的蠟燭。',[['一','個',['個','條','朵','輛']],['五','枝',['枝','本','顆','把']]]),
+msc('🐑🐑🐑🐑　🌻🌻🌻','農場裏有{0}{1}白色的綿羊和{2}{3}金黃色的向日葵。',[['四','隻',['隻','條','張','件']],['三','朵',['朵','棵','把','個']]]),
+msc('🌙　⭐⭐⭐⭐⭐⭐','夜空中有{0}{1}彎彎的月亮和{2}{3}閃亮的星星。',[['一','個',['個','隻','條','朵']],['六','顆',['顆','條','把','件']]])];
+const MWHINT={n:'數一數圖中有多少個。（2 通常讀「兩」）',m:'想一想：這種東西用哪個量詞？',a:'想一想：哪個形容詞可以形容它？'};
+
+const LEVELS=[
+{name:'熱身 1：四素快閃',icon:'⚡',color:'#FFE066',desc:'閃動的一塊是時、人、地、事，還是標點？',hint:'想一想：甚麼時候？誰？在哪裏？做甚麼？逗號和句號是標點。',qs:[
+ sortq('星期六:t|，:u|爸爸:p|在公園:l|跑步:e|。:u'),
+ sortq('小息時:t|，:u|同學們:p|在操場:l|玩耍:e|。:u'),
+ sortq('中午:t|，:u|奶奶:p|在廚房:l|做飯:e|。:u'),
+ sortq('晚上:t|，:u|哥哥:p|在房間:l|做功課:e|。:u'),
+ sortq('下午:t|，:u|妹妹:p|在課室:l|畫畫:e|。:u'),
+ sortq('早上:t|，:u|老師:p|在禮堂:l|唱歌:e|。:u')
+]},
+{name:'熱身 2：排四素卡',icon:'🎴',color:'#FFC9DE',desc:'把顏色卡、逗號和句號排好',hint:'想一想：時間，人物地點事情。記得放逗號和句號。',qs:[
+ cards('星期日:t|，:u|姐姐:p|在家裏:l|看書:e|。:u'),
+ cards('下午:t|，:u|同學們:p|在禮堂:l|看表演:e|。:u'),
+ cards('中午:t|，:u|爸爸:p|在餐廳:l|吃飯:e|。:u'),
+ cards('放學後:t|，:u|弟弟:p|在公園:l|玩滑梯:e|。:u'),
+ cards('早上:t|，:u|媽媽:p|在街市:l|買菜:e|。:u'),
+ cards('晚上:t|，:u|爺爺:p|在客廳:l|看新聞:e|。:u')
+]},
+{name:'關卡 1：四素偵探',icon:'🔍',color:'#FFADAD',desc:'找出時間、人物、地點、事情',hint:'想一想：甚麼時候？誰？在哪裏？做甚麼？',qs:[
+ mc('放學後，小明在家裏玩積木。','哪一部分是時間？',['放學後','小明','在家裏'],0,'放學後回答甚麼時候，所以是時間。'),
+ mc('中午，媽媽在廚房煮飯。','哪一部分是人物？',['中午','媽媽','煮飯'],1,'媽媽回答誰，所以是人物。'),
+ mc('星期日，哥哥在公園踢足球。','哪一部分是地點？',['星期日','哥哥','在公園'],2,'在公園回答在哪裏，所以是地點。'),
+ mc('小息時，同學們在操場跳繩。','哪一部分是事情？',['小息時','同學們','跳繩'],2,'跳繩回答做甚麼，所以是事情。'),
+ mc('晚上，爸爸在客廳看報紙。','哪一部分是時間？',['爸爸','晚上','在客廳'],1,'晚上回答甚麼時候，所以是時間。'),
+ mc('下午，姐姐在泳池游泳。','哪一部分是地點？',['在泳池','下午','游泳'],0,'在泳池回答在哪裏，所以是地點。'),
+ mc('我們在海邊玩沙。','這句缺少哪一項？',['時間','人物','事情'],0,'句子由人物開始，沒有交代甚麼時候，所以缺少時間。'),
+ mc('早上，在操場做早操。','這句缺少哪一項？',['時間','人物','地點'],1,'時間後面應有人物，但句中沒有說是誰，所以缺少人物。'),
+ mc('星期日，哥哥踢足球。','這句缺少哪一項？',['地點','時間','事情'],0,'人物後面沒有交代在哪裏，所以缺少地點。'),
+ mc('小息時，同學們在操場。','這句缺少哪一項？',['人物','事情','地點'],1,'句子最後沒有說做甚麼，所以缺少事情。')
+]},
+{name:'關卡 2：詞語配對王',icon:'🎨',color:'#FFD6A5',desc:'選出合適的形容詞',hint:'想一想：哪個詞語可以形容後面的名詞？',qs:[
+ adjq('中午，媽媽在廚房煮了一碗＿＿的湯。',['熱騰騰','勇敢','吵鬧'],'湯'),
+ adjq('放學後，小明在書桌前玩一副＿＿的拼圖。',['彩色','冰凍','苦'],'拼圖'),
+ adjq('星期六，姐姐在公園見到一隻＿＿的蝴蝶。',['細小','好吃','沉重'],'蝴蝶'),
+ adjq('下午，我在草地上玩一個＿＿的皮球。',['圓圓','開心','香甜'],'皮球'),
+ adjq('晚上，爸爸在家具店買了一張＿＿的沙發。',['柔軟','勇敢','清脆'],'沙發'),
+ adjq('星期日，爺爺在花園看見一棵＿＿的大樹。',['高高','好聽','甜甜'],'大樹'),
+ adjq('中午，哥哥在餐廳吃了一塊＿＿的蛋糕。',['甜甜','響亮','高興'],'蛋糕'),
+ adjq('早上，弟弟在窗邊看見一隻＿＿的小鳥。',['黃色','好吃','沉重'],'小鳥'),
+ adjq('上課時，老師在課室拿出一張＿＿的地圖。',['大大','熱','高興'],'地圖'),
+ adjq('下午，我在公園喝了一杯＿＿的水。',['冰凍','紅色','快樂'],'水')
+]},
+{name:'關卡 3：位置大挑戰',icon:'📍',color:'#CAFFBF',desc:'形容詞要放在哪裏？',hint:'想一想：形容詞要放在它形容的名詞前面。',qs:[
+ pos(['放學後，哥哥','在家裏','看一本','漫畫書。'],'好看的',2),
+ pos(['晚上，媽媽','在廚房煮','一碗','粥。'],'香噴噴的',2),
+ pos(['星期日，爸爸在公園','看見','一隻','小鳥。'],'白色的',2),
+ pos(['小息時，弟弟在操場踢','一個','足球','。'],'新的',1),
+ pos(['放學後，姐姐在家裏吃','一個','橙','。'],'大大的',1),
+ pos(['中午，我在飯堂','喝','一杯','牛奶。'],'熱熱的',2),
+ pos(['今天，小明在文具店買','一枝','鉛筆','。'],'長長的',1),
+ pos(['夏天，妹妹在家裏穿着','一對','鞋','。'],'白色的',1),
+ pos(['星期六，我們在海邊','看見','海水','。'],'藍色的',1),
+ pos(['晚上，哥哥在天台看見','一顆','星星','。'],'亮亮的',1)
+]},
+{name:'關卡 4：重組句子',icon:'🧩',color:'#9BF6FF',desc:'把詞語、形容詞、逗號和句號排好',hint:'想一想：時間，人物地點事情。形容詞放在它形容的名詞前面。',qs:[
+ ord('放學後:t|，:u|小明:p|在操場:l|踢足球:e|。:u'),
+ ord('星期六:t|，:u|爸爸:p|在海灘:l|堆沙堡:e|。:u'),
+ ord('下午:t|，:u|哥哥:p|在球場:l|打籃球:e|。:u'),
+ ord('晚上:t|，:u|奶奶:p|在客廳:l|看電視:e|。:u'),
+ ord('午飯後:t|，:u|同學們:p|在草地上:l|玩遊戲:e|。:u'),
+ ord('星期日:t|，:u|勇敢的:a|哥哥:p|在泳池:l|學游泳:e|。:u'),
+ ord('中午:t|，:u|疲倦的:a|爸爸:p|在餐廳:l|吃一碗:e|熱熱的:a|麵:e|。:u'),
+ ord('放學後:t|，:u|細心的:a|姐姐:p|在書房:l|畫一幅:e|彩色的:a|圖畫:e|。:u'),
+ ord('下午:t|，:u|開心的:a|妹妹:p|在公園:l|放風箏:e|。:u'),
+ ord('星期六:t|，:u|哥哥:p|在:l|寬闊的:a|球場:l|踢足球:e|。:u'),
+ ord('晚上:t|，:u|奶奶:p|在廚房:l|煮一碗:e|香噴噴的:a|粥:e|。:u'),
+ ord('傍晚:t|，:u|強壯的:a|爸爸:p|在:l|熱鬧的:a|商場:l|買了一件:e|新的:a|衣服:e|。:u'),
+ ord('夏天:t|，:u|聰明的:a|姐姐:p|在:l|乾淨的:a|廚房:l|做一個:e|好吃的:a|蛋糕:e|。:u')
+]},
+{name:'關卡 5：是非題大賽',icon:'⭕',color:'#FDFFB6',desc:'判斷句子說得對不對',hint:'再讀一次句子，逐項檢查：時間、人物、地點、事情。',qs:[
+ tf('星期六，哥哥在公園放風箏。','這句有時間、人物、地點和事情。',true,'星期六是時間，哥哥是人物，在公園是地點，放風箏是事情，四項齊全。'),
+ tf('媽媽在廚房煮飯。','這句有時間、人物、地點和事情。',false,'句子沒有交代甚麼時候，缺少時間。'),
+ tf('放學後，小明玩積木。','這句缺少地點。',true,'人物後面沒有說在哪裏，所以缺少地點。'),
+ tf('午飯後，同學們在飯堂。','這句缺少事情。',true,'句子最後沒有說做甚麼，所以缺少事情。'),
+ tf('晚上，爸爸在客廳看報紙。','「晚上」是人物。',false,'晚上回答甚麼時候，是時間。'),
+ tf('下午，姐姐在圖書館看書。','「在圖書館」是地點。',true,'在圖書館回答在哪裏，是地點。'),
+ tf('小息時，弟弟在課室吃一個美味的麵包。','「美味的」形容弟弟。',false,'美味的放在麵包前面，形容麵包（事情）。'),
+ tf('星期日，活潑的弟弟在操場跳繩。','「活潑的」放在人物前面，形容弟弟。',true,'活潑的在弟弟前面，形容人物。'),
+ tf('早上，妹妹在公園看見一隻可愛的小狗。','形容詞要放在名詞前面：可愛的小狗。',true,'可愛的放在小狗前面，位置正確。'),
+ tf('午飯後，媽媽在廚房切一個西瓜香甜的。','這句的形容詞放對了位置。',false,'形容詞要放在名詞前面，應該是香甜的西瓜。'),
+ tf('晚上，爸爸在客廳看報紙。','句子的次序是：時間，人物地點事情。',true,'晚上（時間），爸爸（人物）在客廳（地點）看報紙（事情）。')
+]},
+{name:'關卡 6：超級延伸',icon:'🚀',color:'#B197FC',desc:'形容人物、地點和事情',hint:'想一想：形容的是誰、哪裏，還是做的事情？',qs:[
+ pos(['放學後，','弟弟','在家裏','玩積木。'],'乖巧的',0),
+ pos(['中午，同學們在','飯堂','吃飯','。'],'熱鬧的',0),
+ mc('小息時，活潑的同學們在操場跳繩。','活潑的形容哪一項？',['小息時','同學們','操場'],1,'活潑的放在同學們前面，形容人物。'),
+ mc('下午，老師在寬敞的課室派功課。','寬敞的形容哪一項？',['老師','課室','功課'],1,'寬敞的放在課室前面，形容地點。'),
+ mc('放學後，勤力的哥哥在安靜的書房做一份簡單的功課。','勤力的、安靜的、簡單的，分別形容哪一項？',['哥哥、書房、功課','書房、哥哥、功課','功課、書房、哥哥'],0,'勤力形容哥哥（人物），安靜形容書房（地點），簡單形容功課（事情）。'),
+ mc('','哪一句在人物、地點、事情前都有形容詞？',['星期六，快樂的小明在大大的操場踢足球。','星期六，快樂的小明在大大的操場踢一個新的足球。','星期六，小明在操場踢一個新的足球。'],1,'第二句有快樂的（人物）、大大的（地點）和新的（事情）。')
+]},
+{name:'關卡 7：圖畫小劇場',icon:'🖼️',color:'#FFC9DE',desc:'看圖，一步一步砌句子（可選組別）',hint:'看圖想一想：甚麼時候？誰？在哪裏？做甚麼？',picker:true,qs:[
+ scene({img:'group1_sister_balloon.png',tm:'早上',pr:'妹妹',pl:['在','街道上'],ev:['看見一個','氣球'],ap:'乖巧的',al:'熱鬧的',ae:'色彩繽紛的',dis:'美味的'}),
+ scene({img:'group2_sister_library.png',tm:'下午',pr:'姐姐',pl:['在','圖書館'],ev:['閱讀一本','故事書'],ap:'勤力的',al:'安靜的',ae:'有趣的',dis:'冰凍的'}),
+ scene({img:'group3_brother_sandwich.png',tm:'小息時',pr:'弟弟',pl:['在','課室'],ev:['吃一件','三明治'],ap:'肚子餓的',al:'空無一人的',ae:'美味的',dis:'涼快的'}),
+ scene({img:'group4_sister_dress.png',tm:'昨天',pr:'姐姐',pl:['在','商場裏'],ev:['買了一條','裙子'],ap:'又高又瘦的',al:'大大的',ae:'漂亮的',dis:'吵鬧的'}),
+ scene({img:'group5_grandpa_moon.png',tm:'晚上',pr:'爺爺',pl:['在','公園'],ev:['觀賞','月亮'],ap:'胖胖的',al:'涼快的',ae:'又大又圓的',dis:'美味的'}),
+ scene({img:'group6_mom_fruit.png',tm:'星期日',pr:'媽媽',pl:['在','超級市場'],ev:['買了一袋','水果'],ap:'溫柔的',al:'明亮的',ae:'新鮮的',dis:'吵鬧的'})
+]},
+{name:'量詞 1：認識量詞',icon:'🌱',color:'#CAFFBF',desc:'一＿書、一＿貓：選出正確量詞',hint:'想一想：這種東西用哪個量詞？',qs:MW1},
+{name:'量詞 2：加上形容詞',icon:'🌈',color:'#9BF6FF',desc:'一＿可愛的小狗：量詞配形容詞',hint:'想一想：這種東西用哪個量詞？',qs:MW2},
+{name:'量詞 3：雙重挑戰',icon:'🚀',color:'#B197FC',desc:'同一句要選量詞和形容詞',hint:'先選量詞，再選合適的形容詞。',qs:MW3},
+{name:'數量詞 4：看圖數一數',icon:'🔢',color:'#FFD6A5',desc:'數一數，選數詞和量詞：三隻貓',hint:'數一數圖中有多少個，再想量詞。',qs:MW4},
+{name:'數量詞 5：數詞＋量詞＋形容詞',icon:'🌟',color:'#FDFFB6',desc:'四朵美麗的花：三個空格逐格選',hint:'依次選數詞、量詞和形容詞。',qs:MW5},
+{name:'量詞最終挑戰：圖片情景',icon:'👑',color:'#FF8FA3',desc:'看圖情景題，每句有兩組數量詞',hint:'數一數，再想量詞和形容詞。',min:12,qs:[...MWSC,...MW2.slice(0,2),...MW3.slice(0,2),...MW5.slice(0,2)]}
+
+];
+const SCENE_LV=LEVELS.findIndex(l=>l.picker);
+
+let AC=null,muted=false;
+function ac(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();}if(AC.state==='suspended')AC.resume();return AC;}
+function tone(f,t,d,type,v){if(muted)return;try{const c=ac();const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';const s=c.currentTime+t;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(v||0.25,s+0.02);g.gain.exponentialRampToValueAtTime(0.0001,s+d);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+d+0.05);}catch(e){}}
+const sfx={
+ ok(){[523,659,784,1047].forEach((f,i)=>tone(f,i*0.09,0.25,'triangle',0.28));},
+ ding(){tone(784,0,0.15,'triangle',0.25);tone(1047,0.1,0.25,'triangle',0.25);},
+ bad(){tone(220,0,0.18,'sawtooth',0.18);tone(165,0.16,0.3,'sawtooth',0.18);},
+ click(){tone(700,0,0.06,'square',0.1);},
+ tick(){tone(900,0,0.04,'square',0.08);},
+ win(){[523,659,784,659,784,1047,1319].forEach((f,i)=>tone(f,i*0.12,0.3,'triangle',0.3));}
+};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const $=id=>document.getElementById(id);
+let curLv=0,Q=[],idx=0,score=0,st=null,results=[];
+
+function buildLevels(){
+ $('levels').innerHTML=LEVELS.map((l,i)=>`<div class="lv" style="background:${l.color}" onclick="startLevel(${i})"><div class="ic">${l.icon}</div><div class="nm">${l.name}</div><div class="ds">${l.desc}</div></div>`).join('');
+}
+function setMute(){muted=!muted;$('muteBtn').textContent=muted?'🔇 聲效：關':'🔊 聲效：開';$('muteBtn2').textContent=muted?'🔇':'🔊';if(!muted)sfx.click();}
+$('muteBtn').onclick=setMute;$('muteBtn2').onclick=setMute;
+
+function show(id){['home','game','end'].forEach(x=>$(x).classList.toggle('hide',x!==id));}
+function goHome(){sfx.click();$('switchBtn').classList.add('hide');show('home');}
+function startLevel(i){
+ ac();sfx.click();curLv=i;
+ $('lvname').textContent=LEVELS[i].name;$('lvname').style.background=LEVELS[i].color;
+ if(LEVELS[i].picker){showScenePicker();return;}
+ $('switchBtn').classList.add('hide');
+ const n=parseInt($('cnt').value,10);
+ Q=shuffle(LEVELS[i].qs).slice(0,Math.max(n,LEVELS[i].min||0));idx=0;score=0;results=[];
+ show('game');renderQ();
+}
+function showScenePicker(){
+ ac();sfx.click();curLv=SCENE_LV;
+ $('lvname').textContent=LEVELS[SCENE_LV].name;$('lvname').style.background=LEVELS[SCENE_LV].color;
+ $('switchBtn').classList.add('hide');$('dots').innerHTML='';$('qno').textContent='請選擇組別';
+ $('fb').className='fb';$('nextBtn').classList.add('hide');
+ const qs=LEVELS[SCENE_LV].qs;
+ let h='<div class="qtext" style="text-align:center">你想做哪一組？</div><div class="gpicks">';
+ qs.forEach((q,g)=>{h+=`<div class="gpick" style="background:${GC[g]}" onclick="startScene(${g})"><img src="${q.img}" alt="" onerror="this.style.display='none'"><div class="gn">第 ${g+1} 組</div></div>`;});
+ h+=`</div><div class="nextrow"><button class="btn green" onclick="startScene('all')">▶ 六組按次序全部做</button> <button class="btn pink" onclick="startScene('rand')">🎲 隨機抽題（按每關題數）</button></div>`;
+ $('qarea').innerHTML=h;
+ show('game');
+}
+function startScene(g){
+ ac();sfx.click();const qs=LEVELS[SCENE_LV].qs;
+ if(g==='all')Q=qs.slice();
+ else if(g==='rand')Q=shuffle(qs).slice(0,parseInt($('cnt').value,10));
+ else Q=[qs[g]];
+ curLv=SCENE_LV;idx=0;score=0;results=[];
+ $('switchBtn').classList.remove('hide');
+ renderQ();
+}
+function renderDots(){
+ $('dots').innerHTML=Q.map((q,i)=>`<div class="dot ${i===idx?'now':''} ${results[i]===1?'ok':results[i]===0?'no':''}"></div>`).join('');
+}
+function renderQ(){
+ const q=Q[idx];
+ st={q,tried:false,done:false};
+ $('qno').textContent='第 '+(idx+1)+' / '+Q.length+' 題';
+ renderDots();$('fb').className='fb';$('nextBtn').classList.add('hide');
+ let h='';
+ if(q.t==='mc'){
+  st.order=shuffle(q.o.map((_,i)=>i));
+  if(q.s)h+=`<div class="sent">${fmt(q.s)}</div>`;
+  h+=`<div class="qtext">${q.q}</div><div class="opts">`;
+  st.order.forEach((r,k)=>{h+=`<div class="opt" id="opt${k}" onclick="pickMC(${k})"><span class="lt">${L[k]}</span><span>${q.o[r]}</span></div>`;});
+  h+='</div>';
+ }else if(q.t==='pos'){
+  h+=`<div style="text-align:center"><div class="adjpill">請把「${q.adj}」放在正確位置</div></div><div class="sent">`;
+  q.seg.forEach((s,i)=>{h+=`<span>${fmt(s)}</span>`;if(i<q.seg.length-1)h+=`<button class="slot" id="slot${i}" onclick="pickPos(${i})">${L[i]}</button>`;});
+  h+='</div>';
+ }else if(q.t==='tf'){
+  h+=`<div class="sent">${fmt(q.s)}</div><div class="qtext">${q.claim}</div><div class="opts"><div class="opt" id="tf0" style="background:#7AE582" onclick="pickTF(0)"><span class="lt">A</span><span>對 ✔</span></div><div class="opt" id="tf1" style="background:#FF8FA3" onclick="pickTF(1)"><span class="lt">B</span><span>錯 ✘</span></div></div>`;
+ }else if(q.t==='ord'){
+  let p=shuffle(q.tk.map((_,i)=>i));
+  while(p.every((v,i)=>v===i))p=shuffle(p);
+  st.tk=q.tk;st.pool=p;st.slots=q.tk.map(()=>null);st.hint=false;st.wrong=[];
+  drawOrd();return;
+ }else if(q.t==='sort'){
+  st.tk=q.tk;
+  st.seq=$('sortMode').value==='rand'?shuffle(q.tk.map((_,i)=>i)):q.tk.map((_,i)=>i);
+  st.pos=0;st.doneSet={};st.badBtns=[];
+  drawSort();return;
+ }else if(q.t==='scene'){
+  st.step=0;st.fill=0;
+  st.pool=shuffle([0,1,2,3]);while(st.pool.every((v,i)=>v===i))st.pool=shuffle(st.pool);
+  st.badTile=null;st.pu={c:null,p:null};st.badgap=[];
+  st.adjPool=shuffle([{txt:q.ap,slot:'p'},{txt:q.al,slot:'l'},{txt:q.ae,slot:'e'},{txt:q.dis,slot:null}]);
+  st.sel=null;st.fillA={};st.badSlot=null;
+  renderScene();return;
+ }else if(q.t==='mw'){
+  st.bi=0;setMWOpts();drawMW();return;
+ }
+ $('qarea').innerHTML=h;
+}
+
+
+function setMWOpts(){const b=st.q.b[st.bi];st.ord=shuffle(b.o.map((_,i)=>i));st.badOpts=[];}
+function mwSent(done){
+ const q=st.q;
+ return q.s.replace(/\{(\d)\}/g,(m,n)=>{n=+n;
+  if(done||n<st.bi)return `<span class="hl">${q.b[n].a}</span>`;
+  if(n===st.bi)return `<span class="hl" style="background:#FFF3BF;border-style:dashed;animation:pulse 1.4s infinite">　？　</span>`;
+  return `<span class="hl" style="background:#fff;border-style:dashed">　　</span>`;});
+}
+function drawMW(done){
+ const q=st.q;const fs=q.b.length>2?'clamp(20px,3.4vw,40px)':'clamp(26px,4.4vw,54px)';
+ let h='';
+ if(q.p)h+=`<div class="sent" style="font-size:clamp(30px,6vw,64px);background:#E7F5FF;word-break:break-all">${q.p}</div>`;
+ h+=`<div class="sent" style="font-size:${fs}">${mwSent(done)}</div>`;
+ if(!done){
+  h+=`<div class="qtext" style="text-align:center">請選第 ${st.bi+1} 個空格（共 ${q.b.length} 個）</div><div class="opts">`;
+  st.ord.forEach((r,k)=>{h+=`<div class="opt${st.badOpts.indexOf(k)>=0?' bad':''}" onclick="pickMW(${k})"><span class="lt">${L[k]}</span><span>${q.b[st.bi].o[r]}</span></div>`;});
+  h+='</div>';
+ }
+ $('qarea').innerHTML=h;
+}
+function pickMW(k){
+ if(st.done||st.q.t!=='mw'||k>=st.ord.length)return;
+ if(st.badOpts.indexOf(k)>=0)return;
+ const b=st.q.b[st.bi];
+ if(b.o[st.ord[k]]===b.a){
+  st.bi++;
+  if(st.bi>=st.q.b.length){drawMW(true);good(st.q.e);}
+  else{sfx.ding();$('fb').className='fb';setMWOpts();drawMW();}
+ }else{st.badOpts.push(k);bad(MWHINT[b.k]);drawMW();}
+}
+
+function drawSort(){
+ const tk=st.tk;const cur=st.seq[st.pos];
+ let h=`<div class="qtext" style="text-align:center">閃動的一塊是哪一項？</div><div class="sent" style="font-size:clamp(24px,4vw,52px)">`;
+ tk.forEach((t,i)=>{
+  const code=t[1];const done=!!st.doneSet[i];
+  if(code==='u'){h+=`<span class="pb${done?'':(i===cur?' cur':' dim')}">${t[0]}</span>`;}
+  else if(done){h+=wcard(code,t[0]);}
+  else{h+=`<span class="wc ${i===cur?'cur':'dim'}">${t[0]}</span>`;}
+ });
+ h+='</div><div class="catrow">';
+ SORTOPT.forEach((o,k)=>{h+=`<button class="catbtn${st.badBtns.indexOf(k)>=0?' bad':''}" style="border-color:${COL[o[0]]};background:${TINT[o[0]]};color:${o[0]==='u'?'#222':COL[o[0]]}" onclick="pickSort(${k})"><span class="lt2">${L[k]}</span>${o[1]}</button>`;});
+ h+='</div>';
+ $('qarea').innerHTML=h;
+}
+function pickSort(k){
+ if(st.done||st.q.t!=='sort')return;
+ const cur=st.seq[st.pos];
+ if(SORTOPT[k][0]===st.tk[cur][1]){
+  st.doneSet[cur]=true;st.pos++;st.badBtns=[];$('fb').className='fb';
+  if(st.pos>=st.tk.length){finishSort();}else{sfx.ding();drawSort();}
+ }else{
+  st.badBtns.push(k);bad();drawSort();
+ }
+}
+function finishSort(){
+ const full=st.tk.map(t=>t[1]==='u'?`<span class="pb">${t[0]}</span>`:wcard(t[1],t[0])).join('');
+ $('qarea').innerHTML=`<div class="qtext" style="text-align:center">全部分類好了！</div><div class="sent" style="font-size:clamp(24px,4vw,52px)">${full}</div>`;
+ good('句式：時間，人物地點事情。');
+}
+
+function drawOrd(){
+ const tk=st.tk;const col=st.q.colored;
+ let h=`<div class="qtext">${col?'把顏色卡、逗號和句號排好，砌成一句通順的句子。':'把詞語、形容詞、逗號和句號排好，砌成一句通順的句子。'}</div><div style="text-align:center"><button class="btn gray" onclick="toggleHint()">💡 ${st.hint?'隱藏':'顯示'}四素提示</button></div><div class="slotrow">`;
+ for(let i=0;i<tk.length;i++){
+  const v=st.slots[i];const c=tk[i][1];
+  const cls='oslot'+(c==='u'?' ps':'')+(c==='a'?' as':'')+(v!==null?' f':'')+(st.wrong.indexOf(i)>=0?' bad':'');
+  h+=`<div class="${cls}" onclick="unplace(${i})">${v!==null?tk[v][0]:(st.hint?labOf(tk[i]):(i+1))}${(v!==null&&st.hint)?'<small>'+labOf(tk[i])+'</small>':''}</div>`;
+ }
+ h+='</div><div class="pool">';
+ st.pool.forEach((v,j)=>{
+  const c=tk[v][1];
+  const sty=(col&&c!=='u'&&c!=='a')?` style="border-color:${COL[c]};background:${TINT[c]};color:${COL[c]}"`:'';
+  h+=`<div class="tile${c==='u'?' pt':c==='a'?' ad':''}"${sty} onclick="place(${j})">${tk[v][0]}</div>`;
+ });
+ h+='</div>';
+ $('qarea').innerHTML=h;
+}
+function toggleHint(){sfx.click();st.hint=!st.hint;drawOrd();}
+function place(j){
+ if(st.done)return;
+ const e=st.slots.indexOf(null);if(e<0)return;
+ sfx.click();st.wrong=[];st.slots[e]=st.pool[j];st.pool.splice(j,1);
+ $('fb').className='fb';
+ if(st.slots.indexOf(null)<0)checkOrd();else drawOrd();
+}
+function unplace(i){
+ if(st.done)return;if(st.slots[i]===null)return;
+ sfx.click();st.pool.push(st.slots[i]);st.slots[i]=null;st.wrong=[];$('fb').className='fb';drawOrd();
+}
+function checkOrd(){
+ const w=[];
+ st.slots.forEach((v,i)=>{if(v!==i)w.push(i);});
+ if(w.length===0){
+  st.done=true;
+  const full=st.tk.map(t=>t[1]==='u'?`<span class="pb">${t[0]}</span>`:t[1]==='a'?`<span class="hl">${t[0]}</span>`:`<span class="${CLS[t[1]]}">${t[0]}</span>`).join('');
+  $('qarea').innerHTML=`<div class="qtext">完成了！</div><div class="sent">${full}</div>`;
+  good('次序是：時間，人物地點事情。'+(st.tk.some(t=>t[1]==='a')?'形容詞放在它形容的名詞前面。':''));
+ }else{st.wrong=w;drawOrd();bad();}
+}
+
+function wcard(k,txt,extra){return `<span class="wc ${extra||''}" style="border-color:${COL[k]};background:${TINT[k]};color:${COL[k]}">${txt}</span>`;}
+function ctext(q){return [q.tm,q.pr,q.pl.join(''),q.ev.join('')];}
+function picHTML(f){return `<div class="pic"><img src="${f}" alt="情境圖" onerror="this.parentNode.classList.add('miss')"><div class="missmsg">找不到圖片 ${f}。請把六張情境圖和這個檔案放在同一個資料夾，檔名要相同。</div></div>`;}
+function stepBar(){const n=['① 看圖','② 時人地事','③ 加標點','④ 加形容詞'];return '<div class="steps">'+n.map((x,i)=>`<span class="stp ${i===st.step?'on':(i<st.step?'dn':'')}">${x}</span>`).join('')+'</div>';}
+function sceneGo(n){if(st.done)return;st.step=n;$('fb').className='fb';sfx.click();renderScene();}
+function renderScene(){
+ const q=st.q;const tx=ctext(q);
+ let h=stepBar()+picHTML(q.img);
+ if(st.step===0){
+  h+=`<div class="qtext" style="text-align:center">仔細看圖：甚麼時候？誰？在哪裏？做甚麼？</div><div class="nextrow"><button class="btn green" onclick="sceneGo(1)">開始組句 ➜</button></div>`;
+ }else if(st.step===1){
+  const need=st.fill;
+  h+=`<div class="qtext" style="text-align:center">${need<4?'哪一張卡是「'+CATS[need][1]+'」？（'+CATS[need][2]+'）':'全部找到了！'}</div><div class="slotrow">`;
+  CATS.forEach((c,i)=>{h+=i<need?wcard(c[0],tx[i]):(i===need?wcard(c[0],c[1],'cur'):wcard(c[0],c[1],'dim'));});
+  h+='</div><div class="pool">';
+  st.pool.forEach((k,j)=>{h+=`<div class="tile${st.badTile===k?' wrongt':''}" onclick="pickSceneTile(${j})">${tx[k]}</div>`;});
+  h+='</div>';
+ }else if(st.step===2){
+  const sub=st.pu.c===null?'c':'p';
+  h+=`<div class="qtext" style="text-align:center">請把<span class="pb">${sub==='c'?'，':'。'}</span>放在正確位置（點一下虛線圓圈）</div><div class="sent" style="font-size:clamp(20px,3vw,40px)">`;
+  for(let i=0;i<4;i++){
+   h+=wcard(CATS[i][0],tx[i]);
+   if(st.pu.c===i)h+='<span class="pb">，</span>';
+   else if(st.pu.p===i)h+='<span class="pb">。</span>';
+   else h+=`<button class="gap${st.badgap.indexOf(i)>=0?' bad':''}" onclick="pickGap(${i})">＋</button>`;
+  }
+  h+='</div>';
+ }else{
+  const sl=s=>st.fillA[s]?`<span class="hl" style="font-size:clamp(20px,3vw,38px)">${st.fillA[s]}</span>`:`<button class="aslot${st.badSlot===s?' bad':''}" onclick="pickSlot('${s}')">？</button>`;
+  if(st.step===3){
+   h+=`<div class="qtext" style="text-align:center">先點一張紫色形容詞卡，再點句子裏的「？」，放到正確位置。</div><div class="sent" style="font-size:clamp(20px,3vw,40px)">`;
+   h+=wcard('t',q.tm)+'<span class="pb">，</span>'+sl('p')+wcard('p',q.pr)+wcard('l',q.pl[0])+sl('l')+wcard('l',q.pl[1])+wcard('e',q.ev[0])+sl('e')+wcard('e',q.ev[1])+'<span class="pb">。</span></div><div class="pool">';
+   st.adjPool.forEach((a,j)=>{h+=`<div class="tile ad${st.sel===j?' sel':''}${a.bad?' dead':''}" onclick="pickAdj(${j})">${a.txt}</div>`;});
+   h+='</div>';
+  }else{
+   h+=`<div class="qtext" style="text-align:center">完成了！</div><div class="sent" style="font-size:clamp(20px,3vw,40px)">`;
+   h+=wcard('t',q.tm)+'<span class="pb">，</span>'+`<span class="hl">${q.ap}</span>`+wcard('p',q.pr)+wcard('l',q.pl[0])+`<span class="hl">${q.al}</span>`+wcard('l',q.pl[1])+wcard('e',q.ev[0])+`<span class="hl">${q.ae}</span>`+wcard('e',q.ev[1])+'<span class="pb">。</span></div>';
+  }
+ }
+ $('qarea').innerHTML=h;
+}
+function pickSceneTile(j){
+ if(st.done||st.step!==1)return;
+ const k=st.pool[j];
+ if(k===st.fill){
+  st.pool.splice(j,1);st.fill++;st.badTile=null;$('fb').className='fb';sfx.ding();
+  renderScene();
+  if(st.fill===4)setTimeout(()=>sceneGo(2),700);
+ }else{
+  st.badTile=k;bad('想一想：「'+CATS[st.fill][1]+'」回答「'+CATS[st.fill][2]+'」');renderScene();
+ }
+}
+function pickGap(i){
+ if(st.done||st.step!==2)return;
+ const sub=st.pu.c===null?'c':'p';const right=sub==='c'?0:3;
+ if(i===right){
+  if(sub==='c')st.pu.c=i;else st.pu.p=i;
+  st.badgap=[];$('fb').className='fb';sfx.ding();renderScene();
+  if(st.pu.p!==null)setTimeout(()=>sceneGo(3),700);
+ }else{
+  st.badgap.push(i);bad(sub==='c'?'逗號放在時間後面。':'句號放在整句的最後。');renderScene();
+ }
+}
+function pickAdj(j){
+ if(st.done||st.step!==3)return;
+ if(st.adjPool[j].bad)return;
+ st.sel=j;sfx.click();renderScene();
+}
+function pickSlot(s){
+ if(st.done||st.step!==3||st.fillA[s])return;
+ if(st.sel===null){const fb=$('fb');fb.className='fb no';fb.innerHTML='先點選一張紫色形容詞卡，再點選句子裏的「？」。';return;}
+ const tile=st.adjPool[st.sel];
+ if(tile.slot===s){
+  st.fillA[s]=tile.txt;st.adjPool.splice(st.sel,1);st.sel=null;st.badSlot=null;$('fb').className='fb';sfx.ding();
+  if(Object.keys(st.fillA).length===3){finishScene();}else renderScene();
+ }else{
+  st.badSlot=s;
+  if(tile.slot===null){tile.bad=true;st.sel=null;bad('「'+tile.txt+'」不適合這個句子，想想哪一個詞語能形容人物、地點或事情。');}
+  else bad('這個形容詞不是形容這裏的，想一想它形容誰、哪裏，還是做的事情。');
+  renderScene();
+ }
+}
+function finishScene(){
+ st.step=4;renderScene();
+ good('「'+st.q.dis+'」不適合這個句子，所以不用。次序是：時間，人物地點事情。');
+}
+
+function good(extra){
+ st.done=true;results[idx]=st.tried?0:1;if(!st.tried)score++;
+ sfx.ok();burst(14);
+ const praise=['答對了！好棒！','太厲害了！','正確！繼續加油！','好眼力！','做得好！'];
+ const fb=$('fb');fb.className='fb ok';
+ fb.innerHTML=praise[Math.floor(Math.random()*praise.length)]+(st.tried?'（修正成功！）':'')+`<small>${extra}</small>`;
+ renderDots();$('nextBtn').classList.remove('hide');
+ $('nextBtn').textContent=idx===Q.length-1?'看結果 🏆':'下一題 ➜';
+}
+function bad(msg){
+ st.tried=true;sfx.bad();
+ const fb=$('fb');fb.className='fb no';
+ fb.innerHTML='再想一想，試多一次！<small>提示：'+(msg||LEVELS[curLv].hint)+'</small>';
+}
+function pickMC(k){
+ if(st.done)return;const q=st.q;const el=$('opt'+k);if(el.classList.contains('bad'))return;
+ if(st.order[k]===q.a){el.classList.add('good');good(q.e);}
+ else{el.classList.add('bad');bad();}
+}
+function pickTF(k){
+ if(st.done)return;const q=st.q;const el=$('tf'+k);if(el.classList.contains('bad'))return;
+ if((k===0)===q.a){el.classList.add('good');good(q.e);}
+ else{el.classList.add('bad');bad();}
+}
+function pickPos(i){
+ if(st.done)return;const q=st.q;const el=$('slot'+i);if(el.classList.contains('bad'))return;
+ if(i===q.a){
+  const full=q.seg.slice(0,q.a+1).map(fmt).join('')+`<span class="hl">${q.adj}</span>`+q.seg.slice(q.a+1).map(fmt).join('');
+  $('qarea').innerHTML=`<div style="text-align:center"><div class="adjpill">「${q.adj}」</div></div><div class="sent">${full}</div>`;
+  good('形容詞放在它形容的名詞前面。');
+ }else{el.classList.add('bad');bad();}
+}
+function nextQ(){
+ sfx.click();
+ if(idx<Q.length-1){idx++;renderQ();}else{finish();}
+}
+function finish(){
+ const n=Q.length;const r=score/n;const stars=r>=0.9?3:r>=0.6?2:1;
+ $('stars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+ $('endtxt').textContent=LEVELS[curLv].name+' 完成！';
+ $('endscore').textContent='一次答對：'+score+' / '+n;
+ $('switchBtn').classList.add('hide');
+ show('end');sfx.win();burst(40);
+}
+function burst(n){
+ const em=['🎉','⭐','🌟','✨','🎈','💖','🍀'];
+ for(let i=0;i<n;i++){const s=document.createElement('div');s.className='fall';s.textContent=em[Math.floor(Math.random()*em.length)];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*0.5)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4600);}
+}
+let pickTimer=null;
+function pickStudent(){
+ ac();const max=Math.max(2,parseInt($('pmax').value,10)||18);
+ $('pickov').classList.add('on');let c=0;clearInterval(pickTimer);
+ pickTimer=setInterval(()=>{$('picknum').textContent=1+Math.floor(Math.random()*max);sfx.tick();c++;
+  if(c>=18){clearInterval(pickTimer);$('picknum').textContent=1+Math.floor(Math.random()*max);sfx.ok();}},70);
+}
+function closePick(){clearInterval(pickTimer);$('pickov').classList.remove('on');}
+document.addEventListener('keydown',e=>{
+ if($('game').classList.contains('hide')||!st)return;
+ const k=e.key.toLowerCase();
+ if((k===' '||k==='enter')&&!$('nextBtn').classList.contains('hide')){e.preventDefault();nextQ();return;}
+ const m={a:0,b:1,c:2,d:3,e:4}[k];
+ if(m===undefined)return;
+ const t=st.q.t;
+ if(t==='mc'){if(m<st.q.o.length)pickMC(m);}
+ else if(t==='pos'){if(m<st.q.seg.length-1)pickPos(m);}
+ else if(t==='tf'){if(m<2)pickTF(m);}
+ else if(t==='sort'){if(m<5)pickSort(m);}
+ else if(t==='mw'){if(m<4)pickMW(m);}
+});
+buildLevels();
+</script>
+</body>
+</html>
