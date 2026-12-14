@@ -6774,13 +6774,19 @@ function checkDailyReset() {
         // ================== 字詞佳句修煉場（認字為主）==================
         const ZICI_MAINS=['寫人篇','寫物篇','寫景篇','說理篇'];
         let ziciMode=null, ziciItems=[], ziciIndex=0, ziciCorrect=0, ziciScope='all', ziciWords=null, ziciOrder=[];
-        function ziciSpeak(text){
+        window.CANTO_SPEAK_FIX = window.CANTO_SPEAK_FIX || {};
+ window.pickCantoVoice = function(){
+ try{ const v=(window.speechSynthesis&&window.speechSynthesis.getVoices())||[];
+ return v.find(x=>/^zh[-_]HK$/i.test(x.lang||''))||v.find(x=>/^yue/i.test(x.lang||''))||v.find(x=>/粵|粤|廣東|广东|Cantonese|Sin-?ji|Hong Kong|香港/i.test(x.name||''))||null;
+ }catch(e){ return null; }
+ };
+ function ziciSpeak(text){
             if(!window.speechSynthesis||!text) return;
             try{
                 window.speechSynthesis.cancel();
-                const u=new SpeechSynthesisUtterance(text); u.lang='zh-HK'; u.rate=0.85; u.pitch=1.0;
+                const u=new SpeechSynthesisUtterance((window.CANTO_SPEAK_FIX||{})[text]||text); u.lang='zh-HK'; u.rate=0.85; u.pitch=1.0;
                 const v=window.speechSynthesis.getVoices();
-                const pref=v.find(x=>x.lang==='zh-HK'||x.lang==='zh_HK')||v.find(x=>/yue|Cantonese|粵/i.test(x.name))||v.find(x=>x.lang==='zh-TW')||v.find(x=>x.lang&&x.lang.startsWith('zh'));
+                const pref=window.pickCantoVoice();
                 if(pref) u.voice=pref;
                 window.speechSynthesis.speak(u);
             }catch(e){}
@@ -10979,11 +10985,12 @@ function loseHP(n) {
 // ── Render Functions (from original Mo Shu, patched) ──
 function speakWord(text){
   if(!window.speechSynthesis)return;
+  text=(window.CANTO_SPEAK_FIX||{})[text]||text;
   window.speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);
   u.lang='zh-HK'; u.rate=0.82; u.pitch=1.05;
   const v=window.speechSynthesis.getVoices();
-  const pref=v.find(x=>x.lang==='zh-HK')||v.find(x=>x.lang==='zh-TW')||v.find(x=>x.lang.startsWith('zh'));
+  const pref=window.pickCantoVoice();
   if(pref)u.voice=pref;
   window.speechSynthesis.speak(u);
 }
