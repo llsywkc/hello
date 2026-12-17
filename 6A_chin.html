@@ -7695,6 +7695,7 @@ if (typeof nvIsOpen === 'function' && nvIsOpen() && !window._nvAllowInv) return;
                 } else if (boss.effect === 'one_hit' && !oneHitActive) {
                     // 阿爾宙斯：答錯扣雙倍傷害＋額外-15HP
                     let finalDmg = Math.max(30, (dmg - calculateStats().def) * 3);
+                    finalDmg = Math.min(finalDmg, Math.floor(maxCombatHP * 0.45)); // 單次答錯不會由滿血直接致死
                     combatHP -= finalDmg;
                     combatHP -= 20;
                     document.getElementById('boss-msg').innerHTML = `<span style='color:#ffcc00'>⭐ 創世審判！三倍懲罰＋大招！扣除 ${finalDmg}+20 HP！</span>`;
